@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0XYAS Store</title>
+<meta name="description" content="Services and digital goods from 0XYAS. X Premium, VPS access, custom Telegram bots. Order over WhatsApp.">
+<meta name="theme-color" content="#F2F0E4">
+<meta property="og:title" content="0XYAS Store">
+<meta property="og:description" content="Services and digital goods from 0XYAS.">
+<meta property="og:image" content="mask-kabuto.webp">
+<link rel="icon" href="mask-oni.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════
+   0XYAS Store, 漫画 theme.
+
+   Same system as 0xyas.xyz and app.0xyas.xyz: palette sampled from the 0XYAS
+   avatar, Noto Serif JP over Noto Sans JP, pages as printed sheets, cards as
+   riveted armour plates, masks drifting over the sheet in multiply.
+
+   The tokens and shared components below are lifted verbatim from the
+   portfolio so the three properties cannot drift apart. Hero, about, skills,
+   contact, speech balloons and SFX were dropped: a shop does not need them.
+   ═══════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════════════
+   0XYAS 漫画 theme.
+
+   The palette is sampled from avatar.jpg, not picked from a library:
+   washi paper #F2F0E4, sumi ink #14140F, screentone greys, the teal from
+   the wind swirls (darkened to #0F6E71 so it clears 4.5:1 on paper), the
+   indigo from the background panels, and vermilion for the hanko seal.
+
+   Structure borrows real manga print devices rather than card-grid
+   conventions: hard panel borders with offset shadow, halftone
+   screentone fills, speed lines, vertical kanji rails, chapter numbers.
+   Typography is Noto Serif JP (mincho, how manga sets its display type)
+   over Noto Sans JP.
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --paper:#F2F0E4;
+  --tone:#E4E1D2;
+  --tone-2:#D6D2C0;
+  --ink:#14140F;
+  --ink-2:#3A3A34;
+  --ink-3:#63635A;
+  --teal:#0F6E71;
+  --indigo:#2E4560;
+  --seal:#B03A28;
+
+  --good:#1B6B45;
+  --warn:#7E5B0E;
+  --bad:#B03A28;
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+
+  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-base:1rem; --fs-lg:1.1875rem;
+  --fs-xl:1.5rem; --fs-2xl:2rem; --fs-3xl:2.75rem;
+
+  --panel:3px solid var(--ink);
+  --drop:6px 6px 0 var(--ink);
+  --drop-sm:4px 4px 0 var(--ink);
+  --t:180ms ease;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:'Noto Sans JP',system-ui,sans-serif;
+  font-size:var(--fs-base);line-height:1.75;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Noto Serif JP',serif;font-weight:900;line-height:1.2}
+strong{font-weight:700}
+a{color:inherit}
+
+:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
+.skip-link{
+  position:absolute;left:var(--s4);top:-100px;z-index:300;
+  padding:12px 20px;background:var(--ink);color:var(--paper);
+  font-weight:700;text-decoration:none;transition:top var(--t);
+}
+.skip-link:focus{top:var(--s4)}
+
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+
+.icon{
+  width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;
+  stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── header ────────────────────────────────────────────────────────── */
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--seal);width:0;z-index:200}
+.header{
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;gap:var(--s4);
+  padding:var(--s3) var(--s5);
+  background:var(--paper);border-bottom:var(--panel);
+}
+.logo{
+  font-family:'Noto Serif JP',serif;font-size:var(--fs-xl);font-weight:900;
+  letter-spacing:.04em;text-decoration:none;
+  display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;
+}
+.logo .jp{font-size:var(--fs-sm);color:var(--ink-3);font-weight:500}
+nav{display:flex;gap:0;align-items:center;flex-wrap:wrap}
+nav a{
+  font-size:var(--fs-sm);font-weight:500;text-decoration:none;
+  display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);
+  border-left:1px solid var(--tone-2);cursor:pointer;transition:background var(--t),color var(--t);
+}
+nav a:first-child{border-left:none}
+nav a:hover,nav a.active{background:var(--ink);color:var(--paper)}
+
+/* ── the page ──────────────────────────────────────────────────────────
+   Each section is a physical comic page: a bordered sheet floating on a
+   darker desk, with a page number in the corner and gutters between the
+   panels. That is what makes it read as a book rather than a scroll.
+   ──────────────────────────────────────────────────────────────────── */
+body{background:var(--tone-2)}
+main{max-width:1120px;margin:0 auto;padding:var(--s5) var(--s4) 0}
+section{overflow:visible}
+section{
+  position:relative;
+  background:var(--paper);border:var(--panel);
+  padding:var(--s6) var(--s5) var(--s7);
+  margin-bottom:var(--s5);box-shadow:var(--drop);
+}
+/* screentone: the halftone dot field manga uses instead of flat grey.
+   Declared after `section` on purpose: `background` shorthand there would
+   otherwise wipe the dot image. */
+section.tone{
+  background-image:radial-gradient(var(--tone-2) 1.15px,transparent 1.25px);
+  background-size:6px 6px;
+}
+section.tone-dense{
+  background-image:radial-gradient(var(--tone-2) 1.7px,transparent 1.8px);
+  background-size:5px 5px;
+}
+/* page number, bottom outer corner, the way a printed volume marks it */
+.page-no{
+  position:absolute;bottom:10px;right:var(--s5);
+  font-family:'Noto Serif JP',serif;font-size:var(--fs-sm);font-weight:700;
+  color:var(--ink-3);letter-spacing:.08em;
+}
+section:nth-child(even) .page-no{right:auto;left:var(--s5)}
+
+/* panel gutters: the sheet shows through between panels */
+.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+/* irregular tiers keep the eye moving instead of scanning a uniform row */
+.panel-grid.tier{grid-template-columns:1.35fr 1fr 1fr}
+.panel-grid.duo{grid-template-columns:1fr 1.6fr}
+
+/* ── panels ────────────────────────────────────────────────────────── */
+.panel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+.panel{
+  display:flex;flex-direction:column;gap:var(--s3);
+  padding:var(--s5);border:var(--panel);background:var(--paper);
+  box-shadow:var(--drop);text-decoration:none;color:inherit;
+  transition:transform var(--t),box-shadow var(--t);
+}
+a.panel{cursor:pointer}
+a.panel:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.panel-icon{
+  width:46px;height:46px;border:2px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;font-size:var(--fs-xl);
+}
+.panel-icon.teal{background:var(--teal);color:var(--paper)}
+.panel-icon.seal{background:var(--seal);color:var(--paper)}
+.panel-icon.ink{background:var(--ink);color:var(--paper)}
+.panel-name{font-family:'Noto Serif JP',serif;font-size:var(--fs-lg);font-weight:700}
+.panel-desc{font-size:var(--fs-sm);color:var(--ink-2);flex:1}
+.panel-link{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:700;color:var(--teal)}
+.panel-link.muted{color:var(--ink-3);font-weight:500}
+.tagrow{display:flex;gap:var(--s1);flex-wrap:wrap}
+.tag{padding:3px 9px;border:1.5px solid var(--ink-3);font-size:var(--fs-xs);font-weight:500;color:var(--ink-2)}
+
+
+/* ── armour plate ──────────────────────────────────────────────────────
+   Panels are built as pieces of the portrait's armour: a steel face with
+   the karakusa swirl engraved into it, a raised lip along the top edge
+   the way lamellar plates overlap, rivets punched through that lip, and
+   chamfered corners. Steel is kept light so ink copy stays legible.
+   ──────────────────────────────────────────────────────────────────── */
+.panel{
+  position:relative;
+  padding-top:calc(var(--s5) + 26px);
+  border-radius:16px 16px 7px 7px / 13px 13px 7px 7px;
+  background-color:#E6E9E8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%2314140F' stroke-width='1.7' stroke-linecap='round' opacity='0.1'%3E%3Cpath d='M38 9c15 0 24 10 24 23 0 10-8 17-17 17-8 0-13-6-13-12 0-6 4-10 10-10 4 0 6 3 6 6'/%3E%3Cpath d='M13 32c-7 4-10 12-8 20'/%3E%3Cpath d='M0 66c11 0 17-6 21-13 4-6 9-9 15-7'/%3E%3Cpath d='M53 64c6-3 13-2 17 4'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(178deg,#EFF1F0 0%,#E7EAE9 52%,#E0E5E4 100%);
+  background-size:76px 76px,100% 100%;
+  box-shadow:var(--drop),inset 0 2px 0 rgba(255,255,255,.75);
+}
+/* the overlapping lip along the top of the plate, with its rivet row */
+.panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:26px;
+  border-bottom:3px solid var(--ink);
+  border-radius:13px 13px 0 0 / 11px 11px 0 0;
+  background-color:#D2D8D8;
+  background-image:radial-gradient(circle at 13px 13px,var(--ink) 3.2px,transparent 3.6px);
+  background-size:34px 26px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7);
+}
+/* lacing holes along the bottom edge, as on kusazuri skirt plates */
+.panel::after{
+  content:'';position:absolute;bottom:7px;left:14px;right:14px;height:5px;
+  background-image:radial-gradient(circle at 4px 2.5px,var(--ink) 2px,transparent 2.4px);
+  background-size:26px 5px;opacity:.45;
+}
+a.panel:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.75)}
+/* icon block reads as a mon crest riveted onto the plate */
+.panel-icon{box-shadow:2px 2px 0 rgba(20,20,15,.35)}
+.panel-desc,.perks li{color:var(--ink-2)}
+.tag{background:rgba(255,255,255,.5)}
+
+
+/* ── drifting masks ────────────────────────────────────────────────────
+   The menpo float across the pages like yokai. They are always painted
+   underneath the content layer, so they can overlap panels and headings
+   without ever sitting on top of text. Motion is small and slow, and the
+   global reduced-motion rule parks them.
+   ──────────────────────────────────────────────────────────────────── */
+section > *:not(.mask){position:relative;z-index:1}
+.mask{
+  /* Painted over the page rather than under it: the armour plates are
+     opaque, so a mask behind them simply vanished. multiply makes them
+     read as ink printed through the sheet, and at this alpha body copy
+     underneath stays well clear of the contrast floor. */
+  position:absolute;z-index:3;pointer-events:none;user-select:none;
+  width:210px;opacity:.34;mix-blend-mode:multiply;
+  will-change:transform;
+}
+/* long roaming paths: each mask crosses its page rather than hovering in
+   one spot. Horizontal travel is in vw so it scales with the viewport. */
+@keyframes roam-1{
+  0%,100%{transform:translate(0,0) rotate(-6deg)}
+  22%{transform:translate(-34vw,70px) rotate(7deg)}
+  48%{transform:translate(-58vw,-24px) rotate(-5deg)}
+  72%{transform:translate(-20vw,140px) rotate(9deg)}
+}
+@keyframes roam-2{
+  0%,100%{transform:translate(0,0) rotate(5deg)}
+  25%{transform:translate(42vw,-60px) rotate(-8deg)}
+  55%{transform:translate(16vw,120px) rotate(4deg)}
+  80%{transform:translate(56vw,40px) rotate(-3deg)}
+}
+@keyframes roam-3{
+  0%,100%{transform:translate(0,0) rotate(-3deg) scale(1)}
+  30%{transform:translate(-46vw,-80px) rotate(10deg) scale(1.08)}
+  60%{transform:translate(-8vw,60px) rotate(-7deg) scale(.94)}
+  85%{transform:translate(-52vw,110px) rotate(5deg) scale(1.03)}
+}
+@keyframes roam-4{
+  0%,100%{transform:translate(0,0) rotate(8deg)}
+  28%{transform:translate(30vw,90px) rotate(-6deg)}
+  52%{transform:translate(60vw,-40px) rotate(3deg)}
+  78%{transform:translate(24vw,-96px) rotate(-9deg)}
+}
+.mask-a{animation:roam-1 52s ease-in-out infinite}
+.mask-b{animation:roam-2 64s ease-in-out infinite}
+.mask-c{animation:roam-3 71s ease-in-out infinite}
+.mask-d{animation:roam-4 58s ease-in-out infinite}
+.mask-e{animation:roam-2 67s ease-in-out infinite reverse}
+
+/* anchors, allowed to bleed off the page edge */
+.m-tr{top:-34px;right:-46px}
+.m-br{bottom:-30px;right:-40px}
+.m-bl{bottom:-36px;left:-48px}
+.m-tl{top:-30px;left:-44px}
+.m-mr{top:44%;right:-64px}
+
+@media(max-width:1024px){
+  .mask{width:180px;opacity:.32}
+  .m-tr,.m-tl{top:-20px}
+  .m-br,.m-bl{bottom:-20px}
+}
+@media(max-width:768px){
+  .mask{width:150px;opacity:.32}
+  .m-tr{right:-26px}.m-br{right:-24px}
+  .m-bl{left:-26px}.m-tl{left:-24px}
+  .m-mr{right:-30px}
+}
+
+
+/* the desktop paths are far too wide for a phone: the mask leaves the
+   viewport and overflow-x:hidden clips it away entirely */
+@media(max-width:768px){
+  @keyframes roam-1{
+    0%,100%{transform:translate(0,0) rotate(-6deg)}
+    22%{transform:translate(-16vw,52px) rotate(7deg)}
+    48%{transform:translate(-30vw,-18px) rotate(-5deg)}
+    72%{transform:translate(-9vw,96px) rotate(9deg)}
+  }
+  @keyframes roam-2{
+    0%,100%{transform:translate(0,0) rotate(5deg)}
+    25%{transform:translate(20vw,-44px) rotate(-8deg)}
+    55%{transform:translate(8vw,84px) rotate(4deg)}
+    80%{transform:translate(28vw,30px) rotate(-3deg)}
+  }
+  @keyframes roam-3{
+    0%,100%{transform:translate(0,0) rotate(-3deg) scale(1)}
+    30%{transform:translate(-22vw,-56px) rotate(10deg) scale(1.06)}
+    60%{transform:translate(-5vw,48px) rotate(-7deg) scale(.96)}
+    85%{transform:translate(-26vw,80px) rotate(5deg) scale(1.02)}
+  }
+  @keyframes roam-4{
+    0%,100%{transform:translate(0,0) rotate(8deg)}
+    28%{transform:translate(15vw,66px) rotate(-6deg)}
+    52%{transform:translate(30vw,-28px) rotate(3deg)}
+    78%{transform:translate(12vw,-70px) rotate(-9deg)}
+  }
+}
+
+/* ── services ──────────────────────────────────────────────────────── */
+.price{font-family:'Noto Serif JP',serif;font-size:var(--fs-2xl);font-weight:900}
+.price span{font-size:var(--fs-sm);color:var(--ink-3);font-weight:500;font-family:'Noto Sans JP',sans-serif}
+.perks{list-style:none;flex:1;display:flex;flex-direction:column;gap:6px;margin:var(--s1) 0 var(--s3)}
+.perks li{display:flex;align-items:flex-start;gap:var(--s2);font-size:var(--fs-sm);color:var(--ink-2)}
+.perks .icon{margin-top:.34em;color:var(--teal)}
+
+/* ── modal ─────────────────────────────────────────────────────────── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;padding:var(--s4);
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(20,20,15,.62);
+}
+.modal-box{
+  max-width:430px;width:100%;padding:var(--s5);
+  border:var(--panel);background:var(--paper);box-shadow:10px 10px 0 var(--ink);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s4)}
+.modal-head h3{font-size:var(--fs-lg)}
+.modal-x{
+  width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-size:var(--fs-lg);color:var(--ink);transition:background var(--t),color var(--t);
+}
+.modal-x:hover{background:var(--ink);color:var(--paper)}
+.modal-box label{display:block;font-size:var(--fs-sm);font-weight:700;margin-bottom:var(--s1)}
+.modal-box input,.modal-box select{
+  width:100%;min-height:48px;padding:11px 13px;margin-bottom:var(--s3);
+  border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+  font-family:inherit;font-size:var(--fs-base);
+}
+.modal-box .btn{width:100%;margin-top:var(--s1)}
+
+/* ── footer ────────────────────────────────────────────────────────── */
+footer{border-top:var(--panel);padding:var(--s5);text-align:center}
+.footer-text{font-size:var(--fs-sm);color:var(--ink-2)}
+.footer-text a{color:var(--seal);font-weight:700}
+.footer-credit{font-size:var(--fs-xs);color:var(--ink-3);margin-top:var(--s1)}
+
+/* ── responsive: 375 / 768 / 1024 / 1440 ───────────────────────────── */
+@media(max-width:1024px){.panel-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  main{padding:var(--s3) var(--s3) 0}
+  section{padding:var(--s5) var(--s4) var(--s6)}
+  .header{padding:var(--s2) var(--s4)}
+  nav a{padding:0 var(--s3)}
+  .chapter{flex-wrap:wrap}
+  .chapter::after{display:none}
+  .panel-grid,.panel-grid.tier,.panel-grid.duo,
+}
+@media(max-width:420px){
+  .btn{width:100%}
+}
+
+/* ── chapter heading ───────────────────────────────────────────────────
+   Recovered from the portfolio: these rules physically sat inside blocks a
+   store does not use, so lifting by block dropped them by accident. */
+.chapter{display:flex;align-items:baseline;gap:var(--s4);margin-bottom:var(--s6)}
+.chapter-no{
+  font-family:'Noto Serif JP',serif;font-size:var(--fs-sm);font-weight:700;
+  color:var(--paper);background:var(--ink);padding:4px 10px;white-space:nowrap;
+}
+.chapter h2{font-size:var(--fs-2xl);white-space:nowrap}
+.chapter .jp{font-size:var(--fs-sm);color:var(--ink-3);font-weight:500;white-space:nowrap}
+.chapter::after{content:'';flex:1;height:3px;background:var(--ink)}
+
+/* ── stamped buttons ───────────────────────────────────────────────────
+   Hard border, hard shadow, and they press in on click. */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  min-height:50px;padding:12px 24px;border:var(--panel);
+  font-family:'Noto Sans JP',sans-serif;font-size:var(--fs-sm);font-weight:700;
+  text-decoration:none;cursor:pointer;background:var(--paper);color:var(--ink);
+  box-shadow:var(--drop-sm);transition:transform var(--t),box-shadow var(--t);
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--drop)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-seal{background:var(--seal);color:var(--paper);border-color:var(--ink)}
+.btn-teal{background:var(--teal);color:var(--paper);border-color:var(--ink)}
+
+/* ── store front ───────────────────────────────────────────────────── */
+.intro{max-width:60ch;color:var(--ink-2);margin-bottom:var(--s5)}
+.intro strong{color:var(--ink)}
+.storefront-links{display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5)}
+
+/* the plate a product sits on keeps the armour treatment; these are the
+   commerce-only bits layered on top of it */
+.panel .stock{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  padding:3px 10px;border:2px solid var(--ink);background:var(--paper);
+  font-size:var(--fs-xs);font-weight:700;
+}
+.stock-dot{width:8px;height:8px;background:var(--good)}
+.stock.soon{color:var(--ink-3);border-color:var(--ink-3)}
+.stock.soon .stock-dot{background:var(--ink-3)}
+
+/* empty chapter: a page that is deliberately blank, not broken */
+.coming{
+  border:3px dashed var(--ink-3);padding:var(--s7) var(--s5);text-align:center;
+  color:var(--ink-3);
+}
+.coming h3{font-size:var(--fs-lg);color:var(--ink-2);margin-bottom:var(--s2)}
+.coming p{max-width:46ch;margin:0 auto}
+
+/* order form field inside the modal */
+.field-note{font-size:var(--fs-xs);color:var(--ink-3);margin:-4px 0 var(--s3)}
+.modal-err{
+  display:none;font-size:var(--fs-sm);font-weight:700;color:var(--bad);
+  margin-bottom:var(--s3);
+}
+.modal-err.on{display:block}
+.summary{
+  border:2px solid var(--ink);background:var(--tone);
+  padding:var(--s3);margin-bottom:var(--s3);font-size:var(--fs-sm);
+}
+.summary b{font-family:'Noto Serif JP',serif}
+
+@media(max-width:768px){
+  .storefront-links{flex-direction:column}
+  .storefront-links .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="1"/><rect width="20" height="8" x="2" y="14" rx="1"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="1"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="1"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-x-logo" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M20 4 4 20"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="header">
+  <a href="https://0xyas.xyz" class="logo">0XYAS<span class="jp">商店</span></a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#goods">Goods</a>
+    <a href="https://0xyas.xyz">Profile</a>
+    <a href="https://app.0xyas.xyz">Analyzer</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section id="storefront">
+  <img class="mask mask-a m-tr" src="mask-kabuto.webp" alt="" aria-hidden="true" width="190" loading="lazy">
+  <div class="chapter reveal">
+    <span class="chapter-no">品書</span>
+    <h2>Store</h2>
+    <span class="jp">商店</span>
+  </div>
+  <p class="intro reveal">
+    Services and digital goods from <strong>0XYAS</strong>. Pick what you need, fill in a
+    couple of fields, and the order opens in WhatsApp ready to send. No account, no checkout form.
+  </p>
+  <div class="storefront-links reveal">
+    <a href="#services" class="btn btn-ink">See services</a>
+    <a href="https://0xyas.xyz" class="btn">Back to profile <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+  </div>
+  <span class="page-no">頁 01</span>
+</section>
+
+<section id="services" class="tone">
+  <img class="mask mask-c m-br" src="mask-oni.webp" alt="" aria-hidden="true" width="190" loading="lazy">
+  <img class="mask mask-b m-tl" src="mask-kage.webp" alt="" aria-hidden="true" width="190" loading="lazy">
+  <div class="chapter reveal">
+    <span class="chapter-no">第一話</span>
+    <h2>Services</h2>
+    <span class="jp">依頼</span>
+  </div>
+  <div class="panel-grid" id="serviceGrid"></div>
+  <span class="page-no">頁 02</span>
+</section>
+
+<section id="goods" class="tone-dense">
+  <img class="mask mask-a m-mr" src="mask-hannya.webp" alt="" aria-hidden="true" width="190" loading="lazy">
+  <img class="mask mask-e m-bl" src="mask-menpo.webp" alt="" aria-hidden="true" width="190" loading="lazy">
+  <div class="chapter reveal">
+    <span class="chapter-no">第二話</span>
+    <h2>Digital goods</h2>
+    <span class="jp">品</span>
+  </div>
+  <div class="panel-grid" id="goodsGrid"></div>
+  <span class="page-no">頁 03</span>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-text">
+    © 2026 0XYAS. <a href="https://0xyas.xyz">Profile</a> ·
+    <a href="https://app.0xyas.xyz">Analyzer</a> ·
+    <a href="https://bountix.xyz" target="_blank" rel="noopener noreferrer">Bountix</a>
+  </div>
+  <div class="footer-credit">完</div>
+</footer>
+
+<script>
+// ── CATALOGUE ─────────────────────────────────────────────
+// One source of truth. Cards, modal fields and the WhatsApp message are all
+// generated from this, so a price can never exist in only one of them (the
+// landing page had a $25 VPS tier that lived in the modal and nowhere else).
+var WA_NUMBER = '6285176986697';
+
+var PRODUCTS = [
+  {
+    id:'xpremium', label:'X Premium', icon:'i-zap',
+    price:'$6', unit:'/ 3 months',
+    desc:'Premium features unlocked. Enhanced visibility, analytics, and reach for your Web3 presence.',
+    perks:['Premium badge and features','Enhanced post reach','Priority support'],
+    fields:[
+      { id:'xprofile', type:'url', label:'X profile link',
+        placeholder:'https://x.com/username', required:true },
+      { id:'duration', type:'select', label:'Duration',
+        options:['3 months - $6','6 months - $12'] }
+    ]
+  },
+  {
+    id:'vps', label:'VPS Access', icon:'i-server',
+    price:'$5', unit:'/ month',
+    desc:'Linux VPS with optional OpenClaw deployment. Your own node, your rules.',
+    perks:['Full root access','99.9% uptime SLA','Optional OpenClaw pre-installed'],
+    fields:[
+      { id:'pkg', type:'select', label:'VPS package',
+        options:['VPS Only - $5','VPS + OpenClaw - $7','Full Packet - $25'] }
+    ]
+  },
+  {
+    id:'bot', label:'Telegram Bot', icon:'i-bot',
+    price:'$3', unit:'/ month',
+    desc:'Custom Telegram bot for community management, automation, or engagement tools.',
+    perks:['Custom commands','Auto-moderation','Analytics dashboard'],
+    fields:[]
+  }
+];
+
+// Nothing here yet. Add entries in the same shape as PRODUCTS and the page
+// picks them up; the placeholder disappears on its own.
+var GOODS = [];
+
+// ── RENDER ────────────────────────────────────────────────
+function esc(v){
+  return String(v).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function icon(name){
+  return '<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+}
+
+function cardFor(p){
+  return '<div class="panel reveal">'+
+    '<div class="panel-icon ink">'+icon(p.icon)+'</div>'+
+    '<div class="panel-name">'+esc(p.label)+'</div>'+
+    '<div class="price">'+esc(p.price)+'<span> '+esc(p.unit)+'</span></div>'+
+    '<p class="panel-desc">'+esc(p.desc)+'</p>'+
+    '<ul class="perks">'+
+      p.perks.map(function(k){return '<li>'+icon('i-check')+esc(k)+'</li>'}).join('')+
+    '</ul>'+
+    '<span class="stock"><span class="stock-dot"></span>Available</span>'+
+    '<button class="btn btn-teal" data-product="'+esc(p.id)+'">Order now</button>'+
+  '</div>';
+}
+
+function renderGrid(el, list, emptyHtml){
+  if(!list.length){ el.innerHTML = emptyHtml; return; }
+  el.innerHTML = list.map(cardFor).join('');
+}
+
+renderGrid(document.getElementById('serviceGrid'), PRODUCTS, '');
+renderGrid(document.getElementById('goodsGrid'), GOODS,
+  '<div class="coming" style="grid-column:1/-1">'+
+    '<h3>Nothing on this shelf yet</h3>'+
+    '<p>Templates, prompt packs and bot scripts land here. Ask on WhatsApp if you want something specific built first.</p>'+
+  '</div>');
+
+// ── ORDER MODAL ───────────────────────────────────────────
+var modal;
+var byId = {};
+PRODUCTS.concat(GOODS).forEach(function(p){ byId[p.id] = p; });
+
+document.addEventListener('click', function(e){
+  var btn = e.target.closest && e.target.closest('[data-product]');
+  if(btn) showModal(btn.dataset.product);
+});
+
+function fieldHtml(f){
+  var id = 'f-' + f.id;
+  var lbl = '<label for="'+id+'">'+esc(f.label)+(f.required?' *':'')+'</label>';
+  if(f.type === 'select'){
+    return lbl + '<select id="'+id+'" data-label="'+esc(f.label)+'">'+
+      f.options.map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+'</option>'}).join('')+
+      '</select>';
+  }
+  return lbl + '<input id="'+id+'" type="'+(f.type||'text')+'" data-label="'+esc(f.label)+'"'+
+    (f.required?' data-required="1"':'')+
+    ' placeholder="'+esc(f.placeholder||'')+'">';
+}
+
+function showModal(id){
+  var p = byId[id];
+  if(!p) return;
+  if(!modal){
+    modal = document.createElement('div');
+    modal.className = 'modal-overlay';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  }
+  modal.innerHTML =
+    '<div class="modal-box" role="dialog" aria-modal="true" aria-label="Order '+esc(p.label)+'">'+
+      '<div class="modal-head"><h3>Order '+esc(p.label)+'</h3>'+
+      '<button class="modal-x" onclick="closeModal()" aria-label="Close">&#10005;</button></div>'+
+      '<div class="summary"><b>'+esc(p.label)+'</b> &middot; '+esc(p.price)+' '+esc(p.unit)+'</div>'+
+      '<div class="modal-err" id="modalErr" role="alert"></div>'+
+      p.fields.map(fieldHtml).join('')+
+      '<label for="f-name">Name / username *</label>'+
+      '<input id="f-name" data-label="Name" data-required="1" placeholder="Satoshi">'+
+      '<button class="btn btn-teal" onclick="sendOrder(\''+esc(p.id)+'\')">Send via WhatsApp</button>'+
+      '<button class="btn" onclick="closeModal()">Cancel</button>'+
+    '</div>';
+  modal.style.display = 'flex';
+  document.addEventListener('keydown', onEsc);
+  var first = modal.querySelector('input,select');
+  if(first) first.focus();
+}
+
+function onEsc(e){ if(e.key === 'Escape') closeModal(); }
+function closeModal(){
+  if(modal) modal.style.display = 'none';
+  document.removeEventListener('keydown', onEsc);
+}
+
+function fail(msg){
+  var box = document.getElementById('modalErr');
+  box.textContent = msg;
+  box.classList.add('on');
+}
+
+function sendOrder(id){
+  var p = byId[id];
+  var name = document.getElementById('f-name').value.trim();
+  if(!name) return fail('Name or username is required.');
+
+  var detail = '';
+  for(var i=0;i<p.fields.length;i++){
+    var f = p.fields[i];
+    var el = document.getElementById('f-'+f.id);
+    var val = el.value.trim();
+    if(f.required && !val) return fail(f.label + ' is required.');
+    if(val) detail += ' | ' + f.label + ': ' + val;
+  }
+
+  // Same wording the landing page used, so the WhatsApp inbox stays consistent
+  var msg = 'New Order!\nService: ' + p.label + detail + '\nName: ' + name;
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+  closeModal();
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('on') });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry,i){
+      if(entry.isIntersecting){
+        setTimeout(function(){ entry.target.classList.add('on') }, i*60);
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.05});
+  els.forEach(function(el){ io.observe(el) });
+})();
+
+// ── SCROLL PROGRESS + ACTIVE NAV ──────────────────────────
+(function(){
+  var secs = document.querySelectorAll('section[id]');
+  var links = document.querySelectorAll('nav a[href^="#"]');
+  var pbar = document.getElementById('progress');
+  window.addEventListener('scroll', function(){
+    var st = document.documentElement.scrollTop || document.body.scrollTop;
+    var sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    pbar.style.width = Math.min(100,(st/sh)*100) + '%';
+    var cur = '';
+    secs.forEach(function(s){ if(window.scrollY >= s.offsetTop-220) cur = s.id });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+cur) });
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
